@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मेरा अपलोड साइट</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 20px; text-align: center; }
+        .upload-box { background: white; padding: 30px; border-radius: 10px; display: inline-block; }
+        input[type="file"] { margin: 10px 0; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; }
+        video, img { max-width: 100%; margin-top: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <h1>मेरा अपलोड साइट</h1>
+    <div class="upload-box">
+        <h3>फोटो अपलोड करें</h3>
+        <input type="file" id="photoInput" accept="image/*">
+        <br>
+        <button onclick="displayPhoto()">अपलोड फोटो</button>
+        <div id="photoDisplay"></div>
+        <hr>
+        <h3>वीडियो अपलोड करें</h3>
+        <input type="file" id="videoInput" accept="video/*">
+        <br>
+        <button onclick="displayVideo()">अपलोड वीडियो</button>
+        <div id="videoDisplay"></div>
+    </div>
+
+    <script>
+        function displayPhoto() {
+            const input = document.getElementById('photoInput');
+            const display = document.getElementById('photoDisplay');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    display.innerHTML = '<img src="' + e.target.result + '" alt="Uploaded Photo">';
+                }
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                display.innerHTML = "कोई फोटो चुनी नहीं गई।";
+            }
+        }
+
+        function displayVideo() {
+            const input = document.getElementById('videoInput');
+            const display = document.getElementById('videoDisplay');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    display.innerHTML = '<video controls><source src="' + e.target.result + '"></video>';
+                }
+                reader.readAsDataURL(input.files[0]);
+            } else {
+                display.innerHTML = "कोई वीडियो चुना नहीं गया।";
+            }
+        }
+    </script>
+</body>
+  </html>
